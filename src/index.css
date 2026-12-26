@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.label { width: 50mm; height: 25mm; overflow: hidden; background: white; color: black; text-align: center; font-size: 8pt; line-height: 1.2; }
+.label svg { display: block; margin: 0 auto; width: 46mm; height: 15mm; }
+@media print {
+  @page { size: 50mm 25mm; margin: 0; }
+  .no-print, h1 { display: none; }
+  main { max-width: none; margin: 0; padding: 0; }
+  section > * { margin: 0 !important; }
+  .label { break-after: page; }
+}

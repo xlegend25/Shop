@@ -1,0 +1,21 @@
+name: backup
+on:
+  schedule: [{ cron: '30 20 * * *' }]   # 02:00 India time
+  workflow_dispatch:
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    env:
+      DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - run: |
+          if [ -z "$DB_URL" ] || [ -z "$PASS" ]; then echo "Backup secrets not set; nothing backed up."; exit 0; fi
+          mkdir out
+          supabase db dump --db-url "$DB_URL" -f out/schema.sql
+          supabase db dump --db-url "$DB_URL" --data-only --use-copy -f out/data.sql
+          tar -cz out | gpg --batch --pinentry-mode loopback --passphrase "$PASS" -c -o backup.tar.gz.gpg
+      - uses: actions/upload-artifact@v4
+        with: { name: shop-backup, path: backup.tar.gz.gpg, retention-days: 30, if-no-files-found: ignore }

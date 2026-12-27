@@ -27,3 +27,24 @@ Also run `supabase/migrations/0005_grants.sql`. CI (`.github/workflows/ci.yml`) 
 Also run `supabase/migrations/0006_products.sql` (Features 07–08).
 
 Also run `supabase/migrations/0007_billing.sql` (Feature 10).
+
+Also run `supabase/migrations/0008_payments.sql` (Feature 11).
+
+Also run `supabase/migrations/0009_customers.sql` (Feature 12).
+
+Also run `supabase/migrations/0010_invoice.sql` (Feature 13).
+
+Also run `supabase/migrations/0011_returns.sql` (Feature 14).
+
+Also run `supabase/migrations/0012_exchange.sql` (Feature 15). Store credit is used by choosing CREDIT on a bill with the same mobile.
+
+Also run `supabase/migrations/0013_permissions.sql` (Feature 16).
+
+Also run `supabase/migrations/0014_reports.sql` (Features 03 and 17).
+
+Also run `supabase/migrations/0015_offline.sql` (Feature 18). Open Offline billing once while online so products are cached.
+
+Also run `supabase/migrations/0016_audit.sql` (Feature 19). See BACKUP.md.
+
+## Setup order
+Run every file in `supabase/migrations` in number order (0001 to 0016). Shop settings are on the New bill page (owner). Language and theme are chosen at the bottom of each screen, per device.
